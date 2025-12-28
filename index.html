@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimal JS Showcase</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Requested Resource Link -->
+  <a href="https://www.htmhell.dev/adventcalendar/2025/27/" class="source-link" target="_blank">
+    HTMHell Source ↗
+  </a>
+
+  <header>
+    <h1>Minimal JS</h1>
+    <div class="subtitle">Replacing JS with Native HTML</div>
+    <p>JavaScript is powerful, but modern HTML and CSS can handle many UI interactions natively. Less code, better performance, free accessibility.</p>
+  </header>
+
+  <main>
+    
+    <!-- SECTION 1: ACCORDIONS -->
+    <section>
+      <h2><span class="tag">01</span>Accordions</h2>
+      <p>Using <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>, we can create expanding content panels. Adding the <code>name</code> attribute creates an "exclusive" accordion (one opens, others close) without any event listeners.</p>
+      
+      <div class="demo-box">
+        <!-- Exclusive Accordion Group -->
+        <details name="faq">
+          <summary>What is this element?</summary>
+          <div class="details-content">
+            This is a standard HTML5 <code>details</code> element. It handles the open/closed state automatically.
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Does it need JavaScript?</summary>
+          <div class="details-content">
+            Nope! Not a single line. The browser handles the toggle state and accessibility attributes for screen readers.
+          </div>
+        </details>
+
+        <details name="faq">
+          <summary>Can I style it?</summary>
+          <div class="details-content">
+            Yes, you can style the <code>summary</code> (the clickable header) and the content div just like any other element.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 2: AUTOCOMPLETE -->
+    <section>
+      <h2><span class="tag">02</span>Filterable Inputs</h2>
+      <p>Combining <code>&lt;input&gt;</code> and <code>&lt;datalist&gt;</code> creates a native autofill dropdown that filters as you type.</p>
+      
+      <div class="demo-box">
+        <div class="input-group">
+          <label for="browser">Choose a Browser:</label>
+          <input type="text" list="browsers" id="browser" placeholder="Type 'Fire' or 'Chr'...">
+          
+          <datalist id="browsers">
+            <option value="Arc"></option>
+            <option value="Brave"></option>
+            <option value="Chrome"></option>
+            <option value="DuckDuckGo"></option>
+            <option value="Firefox"></option>
+            <option value="Microsoft Edge"></option>
+            <option value="Opera"></option>
+            <option value="Safari"></option>
+            <option value="Vivaldi"></option>
+          </datalist>
+        </div>
+
+        <div class="input-group">
+          <label for="time">Pick a time slot:</label>
+          <input type="time" list="hours" id="time">
+          <datalist id="hours">
+            <option value="09:00"></option>
+            <option value="12:00"></option>
+            <option value="15:00"></option>
+          </datalist>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: POPOVERS/MODALS -->
+    <section>
+      <h2><span class="tag">03</span>Popovers & Modals</h2>
+      <p>The <code>popover</code> attribute allows us to create overlays and modals that can be "light dismissed" (clicking outside closes them).</p>
+      
+      <div class="demo-box">
+        <!-- Trigger Button -->
+        <button class="btn-primary" popovertarget="my-popover">Open Popover</button>
+
+        <!-- The Popover Content -->
+        <div id="my-popover" popover>
+          <h3>Native Popover</h3>
+          <p>This content lives in the top layer. I didn't write any z-index code for this.</p>
+          <p>Click outside (on the backdrop) or press <b>Esc</b> to close me.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: OFFSCREEN NAV -->
+    <section>
+      <h2><span class="tag">04</span>Offscreen Nav</h2>
+      <p>We can repurpose the Popover API to create a mobile-style side menu. CSS handles the slide-in animation.</p>
+      <p><em>Check the bottom-right corner for the trigger button!</em></p>
+    </section>
+
+  </main>
+
+  <!-- Offscreen Navigation Implementation -->
+  
+  <!-- 1. The Trigger -->
+  <button id="menu-btn" popovertarget="offscreen-nav" aria-label="Open Menu">
+    ☰
+  </button>
+
+  <!-- 2. The Menu (Popover) -->
+  <nav id="offscreen-nav" popover>
+    <div class="nav-header">
+      <strong>Menu</strong>
+      <button popovertarget="offscreen-nav" popovertargetaction="hide" style="border:none; background:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+    </div>
+    <ul class="nav-list">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Articles</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div style="padding: 1.5rem; font-size: 0.8rem; color: #666;">
+      This menu uses <code>translate: -100%</code> when closed and <code>translate: 0</code> when open.
+    </div>
+  </nav>
+
+  <!-- No functional JS required! -->
+  <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
